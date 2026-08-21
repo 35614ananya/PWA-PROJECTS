@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Mega Cart</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        .box {
+            width: 90%;
+            min-height: 550px;
+            margin: 40px auto;
+            background: #72d68b;
+            border: 1px solid #555;
+            text-align: center;
+            padding: 15px;
+        }
+
+        #date {
+            text-align: right;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        .items {
+            width: 520px;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        .items td {
+            width: 260px;
+            height: 180px;
+            border: 2px solid #459c68;
+            cursor: pointer;
+        }
+
+        .items td:hover {
+            background: #5fc477;
+        }
+
+        .items img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .category {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .cart {
+            margin-top: 20px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="box">
+
+        <div id="date"></div>
+
+
+        <h1>
+            Dear, <span id="username"></span>!
+            Welcome to Mega Cart ...
+        </h1>
+
+
+        <p>
+            <b>
+                Please Click on an item to add it to the cart
+            </b>
+        </p>
+
+
+        <table class="items">
+
+            <tr>
+
+                <!-- CLOTHING -->
+
+                <td onclick="addItem('Clothing')">
+
+                    <img src="images/clothing.jpg"
+                         alt="Clothing">
+
+                    <div class="category">
+                        👕
+                    </div>
+
+                    Clothing
+
+                </td>
+
+
+                <!-- BEAUTY -->
+
+                <td onclick="addItem('Beauty & Health')">
+
+                    <img src="images/health.jpg"
+                         alt="Beauty & Health">
+
+                    <div class="category">
+                        💄
+                    </div>
+
+                    Beauty & Health
+
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <!-- FOOTWEAR -->
+
+                <td onclick="addItem('Footwear')">
+
+                    <img src="images/footwear.jpg"
+                         alt="Footwear">
+
+                    <div class="category">
+                        👟
+                    </div>
+
+                    Footwear
+
+                </td>
+
+
+                <!-- SCHOOL BAG -->
+
+                <td onclick="addItem('School Bags')">
+
+                    <img src="images/school.jpg"
+                         alt="School Bags">
+
+                    <div class="category">
+                        🎒
+                    </div>
+
+                    School Bags
+
+                </td>
+
+            </tr>
+
+        </table>
+
+
+        <button class="cart"
+                onclick="viewCart()">
+
+            Click Here to View Cart
+
+        </button>
+
+
+    </div>
+
+
+    <script>
+
+
+        // GET USER
+
+        let user =
+            JSON.parse(
+                localStorage.getItem("megaCartUser")
+            );
+
+
+        if (user) {
+
+            document.getElementById("username").innerText =
+                user.username;
+
+        }
+
+
+        // DATE
+
+        let today = new Date();
+
+        document.getElementById("date").innerText =
+            today.toString();
+
+
+
+        // PRODUCT DETAILS
+
+        let products = {
+
+            "Clothing": {
+
+                itemName: "Idea Dress",
+
+                cost: 2000,
+
+                days: "4-5",
+
+                image: "images/clothing.jpg"
+
+            },
+
+
+            "Beauty & Health": {
+
+                itemName: "Face Wash",
+
+                cost: 200,
+
+                days: "2-3",
+
+                image: "images/health.jpg"
+
+            },
+
+
+            "Footwear": {
+
+                itemName: "Sports Shoes",
+
+                cost: 3500,
+
+                days: "7-8",
+
+                image: "images/footwear.jpg"
+
+            },
+
+
+            "School Bags": {
+
+                itemName: "School Bag",
+
+                cost: 1000,
+
+                days: "2-3",
+
+                image: "images/school.jpg"
+
+            }
+
+        };
+
+
+
+        // ADD ITEM TO CART
+
+        function addItem(category) {
+
+            let product =
+                products[category];
+
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem("megaCartCart")
+                ) || [];
+
+
+            cart.push(product);
+
+
+            localStorage.setItem(
+                "megaCartCart",
+                JSON.stringify(cart)
+            );
+
+
+            alert(
+                product.itemName +
+                " added to cart!"
+            );
+
+        }
+
+
+
+        // VIEW CART
+
+        function viewCart() {
+
+            window.location.href =
+                "buy_item.html";
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

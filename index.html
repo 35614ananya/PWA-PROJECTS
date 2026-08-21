@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>The Mega Cart</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        .box {
+            width: 90%;
+            height: 600px;
+            margin: 40px auto;
+            background: #72d68b;
+            border: 1px solid #555;
+            text-align: center;
+            padding-top: 20px;
+        }
+];
+        h1 {
+            font-size: 30px;
+        }
+
+        .row {
+            margin: 10px;
+        }
+
+        .row label {
+            display: inline-block;
+            width: 120px;
+            text-align: right;
+            margin-right: 5px;
+        }
+
+        input {
+            width: 160px;
+        }
+
+        button {
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        a {
+            color: blue;
+        }
+
+        #message {
+            color: red;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="box">
+
+        <h1>The Mega Cart</h1>
+
+
+        <form onsubmit="return login()">
+
+            <div class="row">
+                <label>Enter username</label>
+                <input type="text" id="username" required>
+            </div>
+
+
+            <div class="row">
+                <label>Enter password</label>
+                <input type="password" id="password" required>
+            </div>
+
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <p>
+            New user
+            <a href="signup.html">Sign up here</a>
+        </p>
+
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <script>
+
+        function login() {
+
+            let username =
+                document.getElementById("username").value;
+
+            let password =
+                document.getElementById("password").value;
+
+
+            let user =
+                JSON.parse(
+                    localStorage.getItem("megaCartUser")
+                );
+
+
+            if (user &&
+                username === user.username &&
+                password === user.password) {
+
+                window.location.href = "main.html";
+
+            }
+
+            else {
+
+                document.getElementById("message").innerText =
+                    "Invalid username or password";
+
+            }
+
+            return false;
+        }
+
+    </script>
+
+</body>
+
+</html>

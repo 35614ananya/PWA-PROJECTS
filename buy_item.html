@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Cart - Mega Cart</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: black;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 30px;
+        }
+
+        /* Clear Cart Button */
+
+        .clear-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            background: darkred;
+        }
+
+        /* Cart Items */
+
+        #cartItems {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .cart-box {
+            background: white;
+            width: 250px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .cart-box img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-box h2 {
+            color: darkblue;
+        }
+
+        .empty {
+            text-align: center;
+            color: red;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h2>Mega Cart</h2>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- Page Title -->
+
+    <h1>
+        Items Added To Your Cart
+    </h1>
+
+
+    <!-- Clear Cart Button -->
+
+    <button onclick="clearCart()" class="clear-btn">
+        Clear Cart
+    </button>
+
+
+    <!-- Cart Items -->
+
+    <div id="cartItems"></div>
+
+
+    <script>
+
+
+        // Get cart from localStorage
+
+        let cart =
+            JSON.parse(
+                localStorage.getItem("megaCartCart")
+            ) || [];
+
+
+        let cartItems =
+            document.getElementById("cartItems");
+
+
+        // Check if cart is empty
+
+        if (cart.length === 0) {
+
+            cartItems.innerHTML =
+                "<h2 class='empty'>Your cart is empty</h2>";
+
+        }
+
+
+        // Display cart items
+
+        else {
+
+            cart.forEach(function(product) {
+
+                cartItems.innerHTML += `
+
+                    <div class="cart-box">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.itemName}"
+                        >
+
+                        <h2>
+                            ${product.itemName}
+                        </h2>
+
+                        <p>
+                            Item : ${product.itemName}
+                        </p>
+
+                        <p>
+                            Cost : ₹${product.cost}
+                        </p>
+
+                        <p>
+                            Days to Deliver : ${product.days}
+                        </p>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+        // Clear Cart
+
+        function clearCart() {
+
+            localStorage.removeItem("megaCartCart");
+
+            alert("Cart cleared successfully!");
+
+            location.reload();
+
+        }
+
+
+        // Logout
+
+        function logout() {
+
+            localStorage.removeItem("megaCartUser");
+
+            localStorage.removeItem("megaCartCart");
+
+            window.location.href = "index.html";
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
